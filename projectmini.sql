@@ -97,11 +97,12 @@ join guests g on b.guest_id = g.guest_id
 group by g.guest_id, g.guest_name
 having count(b.booking_id) >= 2;
 
-select r.room_type, count(b.booking_id) as booking_count
-from bookings b
-join rooms r on b.room_id = r.room_id
-group by r.room_type
-limit 1;
+SELECT r.room_type, COUNT(b.booking_id) AS booking_count
+FROM bookings b
+JOIN rooms r ON b.room_id = r.room_id
+GROUP BY r.room_type
+ORDER BY booking_count DESC
+LIMIT 1;
 
 select room_type, price_per_day
 from rooms 
